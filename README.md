@@ -1,5 +1,7 @@
 # complaint-trend-signals
 
+[![ci](https://github.com/andrew-myers-collab/complaint-trend-signals/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/complaint-trend-signals/actions/workflows/ci.yml)
+
 ## Problem
 
 Complaint counts go up and down every month. A quality or post-market surveillance team can miss a real increase or spend time on a random one. This tool reads complaint counts and a units denominator per product family and period. It calculates the complaint rate and compares each family with a baseline. It flags statistical signals with an exact one-sided Poisson test and u-chart rules. Each signal has an ID, a severity, and the numbers behind it. Python 3, standard library only.
