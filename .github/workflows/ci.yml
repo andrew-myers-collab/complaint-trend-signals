@@ -1,0 +1,31 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python --version
+      - name: Tests
+        run: python -m unittest discover -s tests -t .
+      # One command per step so a failed exit code always fails the job.
+      - name: Demo - generate samples
+        run: python tools/gen_samples.py
+      - name: Demo - quarterly scan (must exit 0)
+        run: python -m cts scan samples/quarterly.csv --baseline 2024-Q1:2025-Q2
+      - name: Demo - chart
+        run: python -m cts chart samples/counts.csv --family FAM-B --baseline 2025-01:2025-12
